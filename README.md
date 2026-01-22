@@ -27,9 +27,19 @@ This project is a static web application. To enable the AI chat functionality, y
 
 > **Note:** For production environments, it is recommended to use a backend proxy to protect your API key.
 
-## 👨‍💻 About Eon Tecnologic
+## 🚀 Despliegue en Vercel (Recomendado)
 
-Led by Juan David Valencia Ortiz, an Electronic Engineer and expert in AI Automation. We focus on transforming manual complexity into scalable intelligent systems.
+Este proyecto está optimizado para **Vercel**. He incluido una **Serverless Function** (`api/chat.js`) que actúa como un proxy seguro. Esto significa que tu clave API nunca estará expuesta en el navegador del usuario.
+
+### Pasos para desplegar:
+
+1. **Subir a GitHub:** Sube tu proyecto a un repositorio (público o privado).
+2. **Conectar con Vercel:** Importa el repositorio desde el dashboard de Vercel.
+3. **Configurar Variables de Entorno:**
+   - En Vercel, ve a `Settings` > `Environment Variables`.
+   - Agrega una nueva variable llamada: `GEMINI_API_KEY`.
+   - Pega tu clave real de Google AI Studio como valor.
+4. **Desplegar:** ¡Listo! Vercel detectará automáticamente la carpeta `/api` y el chat de IA funcionará de forma segura y profesional.
 
 ---
 © 2026 Eon Tecnologic - Building the Autonomous Future.

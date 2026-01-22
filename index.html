@@ -475,8 +475,9 @@
     <script>
         // AI Simulation Logic
         // Gemini API Config
-        const API_KEY = "YOUR_GEMINI_API_KEY";
-        const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + API_KEY;
+        const API_KEY = "YOUR_GEMINI_API_KEY"; // Solo para desarrollo local
+        const LOCAL_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + API_KEY;
+        const VERCEL_API_URL = "/api/chat";
 
         async function simulateAI() {
             const inputEl = document.getElementById('dev-input');
@@ -501,7 +502,10 @@
             box.scrollTop = box.scrollHeight;
 
             try {
-                const response = await fetch(API_URL, {
+                // Si la API_KEY está vacía o es el placeholder, usamos el proxy de Vercel
+                const endpoint = (API_KEY === "YOUR_GEMINI_API_KEY" || !API_KEY) ? VERCEL_API_URL : LOCAL_API_URL;
+
+                const response = await fetch(endpoint, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
