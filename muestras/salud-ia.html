@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VITAL | Clinical Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;600;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --med: #0066ff;
+            --bg: #fcfdfe;
+            --text: #0a1f44;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .clinical-glass {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 102, 255, 0.08);
+        }
+
+        .text-med {
+            color: var(--med);
+        }
+
+        .bg-med {
+            background: var(--med);
+        }
+
+        .soft-shadow {
+            box-shadow: 0 30px 60px -15px rgba(0, 102, 255, 0.08);
+        }
+
+        .organic-shape {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        }
+
+        .btn-vital {
+            background: var(--text);
+            color: #fff;
+            padding: 18px 40px;
+            border-radius: 20px;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-vital:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(10, 31, 68, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="p-10 flex justify-between items-center max-w-7xl mx-auto">
+        <div class="text-2xl font-extrabold tracking-tight flex items-center gap-2">
+            <div class="w-10 h-10 organic-shape bg-med flex items-center justify-center text-white text-xl">V</div>
+            VITAL<span class="font-light text-med">CORE</span>
+        </div>
+        <div class="flex items-center gap-12">
+            <a href="../index.html"
+                class="text-xs font-extrabold uppercase tracking-widest opacity-40 hover:opacity-100 transition-all italic">Exit
+                Preview</a>
+            <button class="text-xs font-black uppercase tracking-widest border-b-2 border-med pb-1">Clinical
+                Portal</button>
+        </div>
+    </nav>
+
+    <header class="py-24 px-6 relative">
+        <div class="absolute top-[10%] right-[-5%] w-[40vw] h-[40vw] organic-shape bg-blue-50 opacity-50 -z-10"></div>
+        <div class="max-w-5xl mx-auto text-center">
+            <span
+                class="inline-block px-4 py-1 rounded-full bg-blue-50 text-med text-[10px] font-black uppercase tracking-widest mb-8">Future
+                of Healthcare</span>
+            <h1 class="text-6xl md:text-8xl font-extrabold mb-10 tracking-tighter leading-[0.95]">LA SALUD <br> <span
+                    class="italic font-light">REIMAGINADA</span>.</h1>
+            <p class="text-lg text-slate-500 max-w-2xl mx-auto mb-16 leading-relaxed">Interfaces diseñadas para la
+                precisión médica absoluta. Combinamos la estética premium con la claridad diagnóstica de la IA.</p>
+            <div class="flex justify-center gap-6">
+                <button class="btn-vital uppercase text-xs tracking-widest">Ver Soluciones</button>
+                <button class="px-10 font-bold text-sm">Nuestra Tecnología</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-20">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="clinical-glass p-16 rounded-[4rem] soft-shadow relative">
+                <div class="absolute -top-6 -left-6 w-20 h-20 organic-shape bg-med opacity-10"></div>
+                <h3 class="text-3xl font-extrabold mb-8 italic">Diagnóstico <br> <span
+                        class="text-med">Hiper-Preciso.</span></h3>
+                <div class="space-y-6">
+                    <div
+                        class="flex items-center gap-6 p-6 rounded-3xl bg-white/40 hover:bg-white transition-all cursor-pointer border border-transparent hover:border-blue-100">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-2xl">🧬</div>
+                        <div>
+                            <p class="font-bold text-sm">Filtro Genómico</p>
+                            <p class="text-[10px] uppercase text-slate-400 font-bold tracking-widest">99.9% Accuracy</p>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center gap-6 p-6 rounded-3xl bg-white/40 hover:bg-white transition-all cursor-pointer border border-transparent hover:border-blue-100">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-2xl">🧠</div>
+                        <div>
+                            <p class="font-bold text-sm">Patrones Neuronales</p>
+                            <p class="text-[10px] uppercase text-slate-400 font-bold tracking-widest">Real-time Sync</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:pl-10">
+                <h4 class="text-xs font-black med-text uppercase tracking-[0.4em] mb-6">Expertise Overview</h4>
+                <p class="text-2xl font-light text-slate-500 leading-relaxed italic mb-10">
+                    "En el sector salud, el diseño no es opcional, es una cuestión de confianza. VITAL es el ejemplo de
+                    cómo creamos interfaces que proyectan seguridad y vanguardia."
+                </p>
+                <div class="grid grid-cols-2 gap-8 text-center">
+                    <div class="p-8 rounded-3xl bg-blue-50/50">
+                        <span class="text-4xl font-extrabold text-med block mb-2">200k</span>
+                        <span
+                            class="text-[10px] uppercase font-black text-slate-400 tracking-tighter">Analyses/Day</span>
+                    </div>
+                    <div class="p-8 rounded-3xl bg-blue-50/50">
+                        <span class="text-4xl font-extrabold text-med block mb-2">0.5s</span>
+                        <span class="text-[10px] uppercase font-black text-slate-400 tracking-tighter">Diagnostic
+                            Speed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-24 text-center border-t border-slate-100">
+        <div class="text-xl font-extrabold italic mb-6">VITALCORE</div>
+        <p class="text-[10px] text-slate-300 uppercase tracking-[0.5em]">© 2026 Medical UI/UX Specialists</p>
+    </footer>
+
+    <script>
+        gsap.from("h1", { opacity: 0, scale: 0.9, y: 30, duration: 1.5, ease: "expo.out" });
+        gsap.from(".clinical-glass", { opacity: 0, x: -50, duration: 1.2, delay: 0.5, ease: "power2.out" });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANTAGE | Next-Gen AI Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --p: #a855f7;
+            --s: #ec4899;
+            --d: #08070b;
+        }
+
+        body {
+            background: var(--d);
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, var(--p), var(--s));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(60px);
+        }
+
+        .btn-vantage {
+            position: relative;
+            background: linear-gradient(to right, var(--p), var(--s));
+            padding: 1px;
+            border-radius: 99px;
+            transition: all 0.3s;
+        }
+
+        .btn-vantage:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn-content {
+            background: var(--d);
+            padding: 12px 30px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero-glow top-[-20%] left-[-10%]"></div>
+    <div class="hero-glow bottom-[-20%] right-[-10%]"></div>
+
+    <nav class="p-8 flex justify-between items-center max-w-7xl mx-auto">
+        <div class="text-2xl font-black tracking-tighter flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500"></div>
+            VANTAGE<span
+                class="text-purple-500 underline decoration-pink-500 decoration-4 underline-offset-4">.AI</span>
+        </div>
+        <div class="flex items-center gap-10">
+            <a href="../index.html"
+                class="text-sm font-bold opacity-50 hover:opacity-100 transition-all uppercase tracking-widest">Volver</a>
+            <button class="btn-vantage">
+                <div class="btn-content italic">Acceso VIP</div>
+            </button>
+        </div>
+    </nav>
+
+    <header class="py-32 px-6 text-center max-w-5xl mx-auto">
+        <span
+            class="px-5 py-2 rounded-full glass text-xs font-black uppercase tracking-[0.3em] mb-10 inline-block text-purple-400 border-purple-500/20">Market
+            Leading Design</span>
+        <h1 class="text-7xl md:text-9xl font-black mb-10 leading-[0.9] tracking-tighter">DISEÑO QUE <br> <span
+                class="text-gradient underline decoration-white/20">VENDE</span> IA.</h1>
+        <p class="text-xl text-gray-400 mb-16 max-w-2xl mx-auto font-light leading-relaxed">No solo construimos apps,
+            creamos identidades visuales que dominan mercados. El poder de la IA con la estética del futuro.</p>
+        <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+            <button
+                class="px-12 py-5 bg-white text-black rounded-full font-black text-lg hover:bg-purple-500 hover:text-white transition-all">Lanzar
+                Proyecto</button>
+            <p class="text-xs text-gray-500 font-bold uppercase tracking-widest italic">Tiempo de entrega: 14 días</p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-20">
+        <div class="grid lg:grid-cols-2 gap-20 items-center mb-32">
+            <div class="glass p-12 rounded-[3.5rem] border-white/10 relative overflow-hidden group">
+                <div
+                    class="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 blur-3xl group-hover:bg-purple-500/20 transition-all">
+                </div>
+                <h3 class="text-4xl font-black mb-6">Velocidad <br> Exponencial.</h3>
+                <p class="text-gray-400 leading-relaxed mb-8">Nuestros sistemas están optimizados para una carga
+                    instantánea y una conversión máxima. Diseñados para no dejar escapar ni un solo lead.</p>
+                <div class="h-1 w-20 bg-gradient-to-r from-purple-500 to-pink-500"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-6">
+                <div class="glass p-8 rounded-3xl text-center hover:bg-white/5 transition-all">
+                    <span class="text-4xl font-black text-gradient block mb-2">+400%</span>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-gray-500">Conversion Rate</span>
+                </div>
+                <div class="glass p-8 rounded-3xl text-center hover:bg-white/5 transition-all">
+                    <span class="text-4xl font-black text-gradient block mb-2">0.2s</span>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-gray-500">Page Load</span>
+                </div>
+                <div class="glass p-8 rounded-3xl text-center hover:bg-white/5 transition-all">
+                    <span class="text-4xl font-black text-gradient block mb-2">99.9%</span>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-gray-500">Uptime</span>
+                </div>
+                <div class="glass p-8 rounded-3xl text-center hover:bg-white/5 transition-all">
+                    <span class="text-4xl font-black text-gradient block mb-2">24/7</span>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-gray-500">AI Support</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-20 border-t border-white/5 text-center">
+        <div class="text-xl font-black mb-4">VANTAGE</div>
+        <p class="text-[10px] text-gray-600 uppercase tracking-[0.5em]">© 2026 Elite Web Development Services</p>
+    </footer>
+
+    <script>
+        gsap.from("h1", { opacity: 0, scale: 1.1, y: 50, duration: 1.5, ease: "expo.out" });
+        gsap.from(".glass", { opacity: 0, y: 30, stagger: 0.2, duration: 1, delay: 0.5, ease: "power2.out" });
+    </script>
+</body>
+
+</html>

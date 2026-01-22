@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUREUM | High Fashion Atelier</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark: #121212;
+            --light: #fafafa;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gold-border {
+            border-color: var(--gold);
+        }
+
+        .gold-text {
+            color: var(--gold);
+        }
+
+        .btn-luxe {
+            border: 1px solid var(--dark);
+            padding: 12px 35px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 10px;
+            font-weight: 600;
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            position: relative;
+            background: transparent;
+        }
+
+        .btn-luxe:hover {
+            background: var(--dark);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .product-image-container {
+            background: #f0f0f0;
+            aspect-ratio: 3/4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ai-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            padding: 5px 12px;
+            font-size: 8px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 700;
+            border: 1px solid #eee;
+        }
+
+        .luxury-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            width: 100%;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+
+<body class="overflow-x-hidden">
+
+    <nav class="p-10 flex justify-between items-center bg-white/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="text-3xl font-serif font-bold tracking-[0.4em] uppercase">AUREA</div>
+        <div class="space-x-12 text-[9px] uppercase tracking-[0.3em] font-bold hidden lg:flex">
+            <a href="#" class="hover:gold-text transition-colors">Colecciones</a>
+            <a href="#" class="hover:gold-text transition-colors">El Atelier</a>
+            <a href="../index.html" class="italic opacity-50 hover:opacity-100">Cerrar Sesión</a>
+        </div>
+        <div class="flex gap-8 items-center">
+            <span class="text-[9px] font-bold tracking-widest uppercase">ES</span>
+            <div class="relative cursor-pointer group">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+                <span
+                    class="absolute -top-1 -right-1 bg-black text-white text-[8px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="min-h-[70vh] flex flex-col items-center justify-center text-center px-6">
+        <p class="gold-text text-xs uppercase tracking-[0.6em] mb-8 font-semibold">Fine Tailoring & Intelligence</p>
+        <h1 class="text-6xl md:text-8xl font-serif italic mb-10 leading-tight">La Elegancia de lo <br> <span
+                class="text-gray-300">Intemporal.</span></h1>
+        <div class="luxury-line max-w-sm mx-auto"></div>
+        <p class="max-w-xl mx-auto text-gray-500 text-sm leading-relaxed mb-12">Artesanía tradicional fusionada con
+            análisis de silueta por IA para un ajuste impecable.</p>
+        <button class="btn-luxe">Explorar la Colección</button>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-24 border-t border-gray-100">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-16">
+
+            <!-- Product Item 1 -->
+            <div class="group cursor-pointer">
+                <div class="product-image-container mb-8">
+                    <span class="ai-tag">AI Custom Fit Ready</span>
+                    <div
+                        class="text-7xl font-serif text-gray-200 group-hover:scale-110 transition-transform duration-1000">
+                        I</div>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-[10px] text-gray-400 uppercase tracking-widest">Seda Italiana 100%</p>
+                    <h3 class="font-serif text-2xl italic">Vestido "Lulú" Negro</h3>
+                    <p class="gold-text font-bold text-sm">$2,450.00</p>
+                </div>
+            </div>
+
+            <!-- Product Item 2 -->
+            <div class="group cursor-pointer">
+                <div class="product-image-container mb-8">
+                    <span class="ai-tag">Virtual Stylist Assisted</span>
+                    <div
+                        class="text-7xl font-serif text-gray-200 group-hover:scale-110 transition-transform duration-1000">
+                        II</div>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-[10px] text-gray-400 uppercase tracking-widest">Cashmere de Mongolia</p>
+                    <h3 class="font-serif text-2xl italic">Abrigo "Opera" Blanco</h3>
+                    <p class="gold-text font-bold text-sm">$3,800.00</p>
+                </div>
+            </div>
+
+            <!-- Product Item 3 -->
+            <div class="group cursor-pointer">
+                <div class="product-image-container mb-8">
+                    <span class="ai-tag">Predictive Sizing</span>
+                    <div
+                        class="text-7xl font-serif text-gray-200 group-hover:scale-110 transition-transform duration-1000">
+                        III</div>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-[10px] text-gray-400 uppercase tracking-widest">Lana Virgen & Cuero</p>
+                    <h3 class="font-serif text-2xl italic">Blazer "Capital"</h3>
+                    <p class="gold-text font-bold text-sm">$1,900.00</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <section class="bg-dark text-white py-32 px-10">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-serif italic mb-10 leading-snug">Experiencia Bespoke <br> Asistida por
+                Redes Neuronales.</h2>
+            <p class="text-gray-400 text-sm leading-relaxed mb-12 opacity-80">
+                AUREA utiliza algoritmos de visión artificial para interpretar las medidas exactas de su cuerpo a partir
+                de una simple imagen, garantizando que cada prenda sea el reflejo perfecto de su silueta.
+            </p>
+            <button class="btn-luxe border-white text-white hover:bg-white hover:text-black">Solicitar Medición
+                Digital</button>
+        </div>
+    </section>
+
+    <footer class="p-20 text-center">
+        <div class="text-2xl font-serif italic mb-6">AUREA</div>
+        <p class="text-[9px] text-gray-400 uppercase tracking-[0.4em]">© 2026 Alta Costura Inteligente - Maison de Mode
+        </p>
+    </footer>
+
+    <script>
+        gsap.from("h1", { opacity: 0, scale: 0.95, y: 20, duration: 1.5, ease: "power2.out" });
+        gsap.from(".group", { opacity: 0, y: 50, duration: 1, stagger: 0.2, delay: 0.5 });
+    </script>
+</body>
+
+</html>

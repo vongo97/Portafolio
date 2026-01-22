@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eon Tecnologic | Creative Automation Specialist</title>
+    <meta name="description"
+        content="Portfolio de Desarrollador IA de Élite. Especializado en experiencias web inmersivas y automatizaciones inteligentes.">
+
+    <!-- Styles & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --c: #22d3ee;
+            --b: #3b82f6;
+            --d: #030712;
+        }
+
+        body {
+            background: var(--d);
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, var(--c), var(--b));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.1) 0%, transparent 70%);
+            filter: blur(100px);
+            z-index: -1;
+        }
+
+        .typing::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .console-box {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(34, 211, 238, 0.2);
+            box-shadow: 0 0 50px rgba(34, 211, 238, 0.05);
+        }
+
+        .cursor-glow {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.05) 0%, transparent 70%);
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-gray-100 min-h-screen">
+    <div class="cursor-glow" id="cursor-glow"></div>
+
+    <!-- Header / Nav -->
+    <header class="fixed top-0 w-full z-50 glass border-b border-white/10">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-extrabold tracking-tighter uppercase whitespace-nowrap">
+                Eon <span class="text-gradient">Tecnologic</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#inicio" class="hover:text-accent-cyan transition-colors">Inicio</a>
+                <a href="#catalogo" class="hover:text-accent-cyan transition-colors">Catálogo</a>
+                <a href="#sobre-mi" class="hover:text-accent-cyan transition-colors">Habilidades</a>
+                <a href="#contacto"
+                    class="px-4 py-2 glass rounded-full hover:bg-white/10 transition-all border border-accent-cyan/30">Hablemos</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="inicio" class="relative pt-48 pb-32 px-6 container mx-auto">
+            <div class="hero-glow top-0 left-[-10%] opacity-50"></div>
+            <div class="max-w-4xl">
+                <span
+                    class="inline-block px-4 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-black uppercase tracking-[0.4em] mb-8 text-accent-cyan">Building
+                    the Autonomous Future</span>
+                <h1 class="text-7xl md:text-[10rem] font-black mb-10 leading-[0.8] tracking-tighter">EL ARTE DE <br>
+                    <span class="text-gradient font-light italic">LO POSIBLE.</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-400 max-w-2xl mb-16 font-light leading-relaxed">
+                    Especialista en convertir flujos de trabajo complejos en <span
+                        class="text-white font-bold italic">sistemas inteligentes</span> con diseño de nivel mundial.
+                </p>
+                <div class="flex flex-wrap gap-8">
+                    <a href="#catalogo"
+                        class="px-12 py-6 bg-gradient-to-r from-accent-cyan to-accent-blue text-dark rounded-2xl font-black text-xs uppercase tracking-widest hover:shadow-[0_0_40px_rgba(34,211,238,0.3)] hover:scale-105 transition-all">Explorar
+                        Proyectos</a>
+                    <div class="flex flex-col justify-center">
+                        <span class="text-[9px] text-gray-600 font-black uppercase tracking-widest">Nivel de
+                            Precisión</span>
+                        <div class="flex gap-1 mt-1">
+                            <div class="w-8 h-1 bg-accent-cyan"></div>
+                            <div class="w-8 h-1 bg-accent-cyan"></div>
+                            <div class="w-8 h-1 bg-accent-cyan"></div>
+                            <div class="w-8 h-1 bg-white/10"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services & Value Section -->
+        <section id="servicios" class="py-20 px-6 container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-extrabold mb-4">Soluciones que <span class="text-gradient">Impulsan</span></h2>
+                <p class="text-gray-400">No solo código, sino herramientas diseñadas para escalar tu negocio.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div
+                    class="p-8 glass rounded-3xl border border-white/5 hover:border-accent-cyan/20 transition-all group">
+                    <div
+                        class="w-14 h-14 bg-accent-cyan/10 rounded-2xl flex items-center justify-center mb-6 text-accent-cyan group-hover:bg-accent-cyan group-hover:text-dark transition-all">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Automatización de Élite</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Libero a tu equipo de tareas repetitivas mediante
+                        agentes autónomos y flujos en n8n y Make que reducen el error humano en un 95%.</p>
+                </div>
+                <!-- Service 2 -->
+                <div
+                    class="p-8 glass rounded-3xl border border-white/5 hover:border-accent-blue/20 transition-all group">
+                    <div
+                        class="w-14 h-14 bg-accent-blue/10 rounded-2xl flex items-center justify-center mb-6 text-accent-blue group-hover:bg-accent-blue group-hover:text-dark transition-all">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Interfaces de Alta Gama</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Diseños premium que proyectan autoridad técnica,
+                        optimizados para convertir usuarios en clientes de alto valor.</p>
+                </div>
+                <!-- Service 3 -->
+                <div class="p-8 glass rounded-3xl border border-white/5 hover:border-white/20 transition-all group">
+                    <div
+                        class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center mb-6 text-white group-hover:bg-white group-hover:text-dark transition-all">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">IA Crítica y RAG</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Ingeniería de prompts avanzada y sistemas de
+                        recuperación de información (RAG) para entrenar modelos con tus datos corporativos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic AI Interaction -->
+        <section id="interaccion" class="py-20 px-6 container mx-auto">
+            <div class="console-box rounded-[3.5rem] p-12 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-8">
+                    <div class="flex gap-2 items-center">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        <span class="text-[9px] font-black uppercase tracking-widest opacity-40">Gemini Cloud
+                            Connected</span>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-20 items-center">
+                    <div>
+                        <h2 class="text-4xl font-bold mb-6 italic tracking-tighter text-white">Desafía mi <span
+                                class="text-accent-cyan">Capacidad.</span></h2>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-10">Este no es un simulacro. Mi IA personal
+                            está conectada a la nube de Google para responder tus dudas arquitectónicas o de negocio en
+                            tiempo real.</p>
+
+                        <div class="flex gap-4">
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <span class="text-xs font-bold block mb-1 text-white">Estrategia</span>
+                                <span class="text-[10px] text-gray-600 uppercase tracking-widest font-black">Business
+                                    AI</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <span class="text-xs font-bold block mb-1 text-white">Arquitectura</span>
+                                <span class="text-[10px] text-gray-600 uppercase tracking-widest font-black">Code
+                                    Flow</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div id="reponse-box"
+                            class="h-64 overflow-y-auto mb-6 p-6 font-mono text-sm text-gray-400 bg-black/40 rounded-3xl border border-white/5">
+                            <span class="text-accent-cyan">></span> Hola, soy el asistente autónomo de este portafolio.
+                            ¿En qué puedo ayudarte hoy?
+                        </div>
+                        <div class="flex gap-3">
+                            <input type="text" id="dev-input" placeholder="Escribe tu consulta arquitectónica..."
+                                class="flex-grow bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent-cyan transition-all text-sm text-white">
+                            <button id="send-btn"
+                                class="p-4 bg-accent-cyan text-dark font-black rounded-2xl hover:bg-white transition-all text-[10px] uppercase tracking-widest">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section id="proceso" class="py-20 px-6 container mx-auto">
+            <div class="mb-12">
+                <h2 class="text-4xl font-extrabold mb-4 uppercase tracking-tighter">Mi <span
+                        class="text-gradient">Metodología</span></h2>
+                <p class="text-gray-400">Cómo transformamos tu visión en una solución funcional de IA.</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-4">
+                <div class="p-6 bg-white/5 rounded-2xl border border-white/5 relative overflow-hidden group">
+                    <span
+                        class="text-5xl font-black text-white/5 absolute -bottom-2 -right-2 transition-all group-hover:scale-110">01</span>
+                    <h4 class="font-bold text-accent-cyan mb-2">Descubrimiento</h4>
+                    <p class="text-xs text-gray-500">Analizamos tus flujos actuales para identificar cuellos de botella
+                        optimizables con IA.</p>
+                </div>
+                <div class="p-6 bg-white/5 rounded-2xl border border-white/5 relative overflow-hidden group">
+                    <span
+                        class="text-5xl font-black text-white/5 absolute -bottom-2 -right-2 transition-all group-hover:scale-110">02</span>
+                    <h4 class="font-bold text-accent-blue mb-2">Estrategia</h4>
+                    <p class="text-xs text-gray-500">Diseñamos la arquitectura de IA y los prototipos visuales de la
+                        interfaz.</p>
+                </div>
+                <div class="p-6 bg-white/5 rounded-2xl border border-white/5 relative overflow-hidden group">
+                    <span
+                        class="text-5xl font-black text-white/5 absolute -bottom-2 -right-2 transition-all group-hover:scale-110">03</span>
+                    <h4 class="font-bold text-accent-cyan mb-2">Desarrollo</h4>
+                    <p class="text-xs text-gray-500">Construcción robusta e integración de modelos neuronales o
+                        automatizaciones.</p>
+                </div>
+                <div class="p-6 bg-white/5 rounded-2xl border border-white/5 relative overflow-hidden group">
+                    <span
+                        class="text-5xl font-black text-white/5 absolute -bottom-2 -right-2 transition-all group-hover:scale-110">04</span>
+                    <h4 class="font-bold text-accent-blue mb-2">Despliegue</h4>
+                    <p class="text-xs text-gray-500">Lanzamiento en producción con monitoreo constante y refinamiento de
+                        respuestas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog Section -->
+        <section id="catalogo" class="py-20 px-6 container mx-auto">
+            <div class="mb-12">
+                <h2 class="text-4xl font-extrabold mb-4">Catálogo de <span class="text-gradient">Muestras</span></h2>
+                <p class="text-gray-400">Páginas web estáticas de alto impacto, listas para escalar.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Sample Card 1 -->
+                <div
+                    class="catalog-card group glass rounded-2xl overflow-hidden hover:border-purple-500/50 transition-all">
+                    <div
+                        class="h-48 bg-gradient-to-br from-purple-900 to-black flex items-center justify-center relative overflow-hidden">
+                        <div
+                            class="absolute inset-0 bg-purple-500/10 scale-0 group-hover:scale-150 transition-transform duration-700 rounded-full">
+                        </div>
+                        <span
+                            class="text-3xl font-black text-purple-400 group-hover:scale-110 transition-transform">VANTAGE</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 uppercase tracking-wide">VANTAGE.AI Landing</h3>
+                        <p class="text-sm text-gray-400 mb-6 line-clamp-2">Landing page vibrante y de alto impacto con
+                            estética ultra-moderna centrada en conversión masiva.</p>
+                        <a href="muestras/ia-landing.html"
+                            class="inline-flex items-center text-purple-400 font-bold hover:underline">Ver Demo <svg
+                                class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg></a>
+                    </div>
+                </div>
+
+                <!-- Sample Card 2 -->
+                <div
+                    class="catalog-card group glass rounded-2xl overflow-hidden hover:border-cyan-500/50 transition-all">
+                    <div class="h-48 bg-black flex items-center justify-center relative overflow-hidden">
+                        <div
+                            class="absolute inset-0 bg-cyan-500/10 scale-0 group-hover:scale-150 transition-transform duration-700 rounded-full">
+                        </div>
+                        <span
+                            class="text-3xl font-bold text-cyan-400 group-hover:scale-110 transition-transform tracking-tighter italic">NEON
+                            GRID</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 uppercase tracking-wide">NEON GRID Dashboard</h3>
+                        <p class="text-sm text-gray-400 mb-6 line-clamp-2">Panel de control de precisión quirúrgica con
+                            estética neo-brutalista para fundadores tech.</p>
+                        <a href="muestras/ia-dashboard.html"
+                            class="inline-flex items-center text-cyan-400 font-bold hover:underline">Ver Demo <svg
+                                class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg></a>
+                    </div>
+                </div>
+
+                <!-- Sample Card 3 -->
+                <div
+                    class="catalog-card group glass rounded-2xl overflow-hidden hover:border-red-500/50 transition-all">
+                    <div class="h-48 bg-black flex items-center justify-center relative overflow-hidden">
+                        <div
+                            class="absolute inset-0 bg-red-500/10 scale-0 group-hover:scale-150 transition-transform duration-700 rounded-full">
+                        </div>
+                        <span
+                            class="text-3xl font-black text-red-600 group-hover:scale-110 transition-transform tracking-widest">SHOCK</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 uppercase tracking-wide">SHOCK Tactical Systems</h3>
+                        <p class="text-sm text-gray-400 mb-6 line-clamp-2">Interfaz de ciberseguridad agresiva con
+                            diseño táctico de alto voltaje y blindaje visual.</p>
+                        <a href="muestras/ciberseguridad.html"
+                            class="inline-flex items-center text-red-500 font-bold hover:underline">Ver Demo <svg
+                                class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg></a>
+                    </div>
+                </div>
+
+                <!-- Sample Card 4 -->
+                <div
+                    class="catalog-card group glass rounded-2xl overflow-hidden hover:border-yellow-500/50 transition-all">
+                    <div class="h-48 bg-white flex items-center justify-center relative overflow-hidden">
+                        <div
+                            class="absolute inset-0 bg-yellow-500/20 scale-0 group-hover:scale-110 transition-transform duration-700 rounded-full">
+                        </div>
+                        <span
+                            class="text-3xl font-serif italic text-gray-300 group-hover:text-yellow-600 transition-colors">AUREA</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 uppercase tracking-wide">AUREA High Fashion</h3>
+                        <p class="text-sm text-gray-400 mb-6 line-clamp-2">Boutique de alta costura con sastre virtual
+                            por IA y estética minimalista premium.</p>
+                        <a href="muestras/ecommerce-premium.html"
+                            class="inline-flex items-center text-yellow-600 font-bold hover:underline">Ver Colección</a>
+                    </div>
+                </div>
+
+                <!-- Sample Card 5 -->
+                <div
+                    class="catalog-card group glass rounded-2xl overflow-hidden hover:border-blue-500/50 transition-all">
+                    <div class="h-48 bg-white flex items-center justify-center relative overflow-hidden">
+                        <div
+                            class="absolute inset-0 bg-blue-500/10 scale-0 group-hover:scale-150 transition-transform duration-700 rounded-full">
+                        </div>
+                        <span
+                            class="text-3xl font-extrabold text-blue-600 group-hover:scale-110 transition-transform italic">VITALCORE</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 uppercase tracking-wide">VITALCORE Health</h3>
+                        <p class="text-sm text-gray-400 mb-6 line-clamp-2">Plataforma clínica-futurista de alta gama que
+                            proyecta confianza, seguridad y vanguardia médica.</p>
+                        <a href="muestras/salud-ia.html"
+                            class="inline-flex items-center text-blue-600 font-bold hover:underline">Ver Demo <svg
+                                class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg></a>
+                    </div>
+                </div>
+
+                <!-- Próximamente -->
+                <div
+                    class="catalog-card group glass rounded-2xl border-dashed border-white/10 flex flex-col items-center justify-center p-8 opacity-40">
+                    <div
+                        class="w-12 h-12 rounded-full border-2 border-dashed border-white/30 mb-4 flex items-center justify-center">
+                        +</div>
+                    <span class="text-sm font-medium">Próximamente: Chatbot UI</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills & Tech Section -->
+        <section id="sobre-mi" class="py-20 px-6 container mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-extrabold mb-6">Expertiz en <span class="text-gradient">Sistemas
+                            Inteligentes</span></h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        Mi enfoque combina la potencia de los modelos de lenguaje (GPT-4o, Gemini) con la eficiencia de
+                        los flujos automáticos. Me especializo en estructuración de datos críticos y el despliegue de
+                        agentes autónomos que generan un impacto directo en la rentabilidad.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 rounded-full bg-accent-cyan"></div>
+                            <span class="text-sm font-medium">n8n / Make.com</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 rounded-full bg-accent-blue"></div>
+                            <span class="text-sm font-medium">Python / SQL</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 rounded-full bg-accent-cyan"></div>
+                            <span class="text-sm font-medium">Prompt Engineering</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 rounded-full bg-accent-blue"></div>
+                            <span class="text-sm font-medium">UI/UX Premium</span>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/5">
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest font-black mb-2">Formación &
+                            Certificaciones</p>
+                        <p class="text-xs text-gray-400">Ingeniería Electrónica | PMP | Scrum Master | ITIL Foundation
+                        </p>
+                    </div>
+                </div>
+                <div
+                    class="glass p-8 rounded-3xl border border-white/10 flex flex-col items-center justify-center text-center">
+                    <div
+                        class="w-20 h-20 rounded-full bg-gradient-to-r from-accent-cyan to-accent-blue mb-4 blur-sm opacity-50 absolute">
+                    </div>
+                    <div class="relative z-10">
+                        <span class="text-5xl font-bold mb-2 block">95%</span>
+                        <span class="text-gray-400 text-sm uppercase tracking-widest">Reducción de Error Humano</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Call to Action -->
+        <section id="contacto" class="py-20 px-6 container mx-auto">
+            <div
+                class="bg-gradient-to-r from-accent-cyan/10 to-accent-blue/10 rounded-[3rem] p-12 text-center border border-white/5">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-6">¿Listo para dar el <br> <span
+                        class="text-gradient">salto a la IA</span>?</h2>
+                <p class="text-gray-400 mb-10 max-w-xl mx-auto">Estoy disponible para nuevos proyectos y consultorías.
+                    Hablemos sobre cómo puedo transformar tu flujo de trabajo.</p>
+                <a href="mailto:hola@tu-email.com"
+                    class="inline-block px-10 py-5 bg-white text-dark font-black rounded-2xl hover:bg-accent-cyan transition-all hover:scale-105 shadow-xl">
+                    Comenzar Proyecto
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-12 border-t border-white/5 mt-20 text-center">
+        <p class="text-gray-500 text-sm">© 2026 AI Developer Portfolio - Construido para impactar.</p>
+    </footer>
+
+    <script>
+        // AI Simulation Logic
+        // Gemini API Config
+        const API_KEY = "YOUR_GEMINI_API_KEY";
+        const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + API_KEY;
+
+        async function simulateAI() {
+            const inputEl = document.getElementById('dev-input');
+            const btnEl = document.getElementById('send-btn');
+            const box = document.getElementById('reponse-box');
+            const userText = inputEl.value.trim();
+
+            if (!userText || btnEl.disabled) return;
+
+            // User message
+            box.innerHTML += `<div class="mt-4"><span class="text-white font-bold">Usted:</span> ${userText}</div>`;
+            box.scrollTop = box.scrollHeight;
+            inputEl.value = "";
+
+            // Loading state
+            btnEl.disabled = true;
+            btnEl.innerHTML = "...";
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = "mt-4 text-accent-cyan typing";
+            loadingDiv.innerHTML = "IA: Pensando...";
+            box.appendChild(loadingDiv);
+            box.scrollTop = box.scrollHeight;
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{
+                                text: `Eres el agente inteligente de Eon Tecnologic (liderada por Juan David Valencia Ortiz), una firma de IA de élite y automatización avanzada. 
+                            Responde de manera profesional, breve (máximo 2 párrafos) y persuasiva. 
+                            
+                            CONTEXTO CLAVE SOBRE EON TECNOLOGIC:
+                            - Especialistas en Agentes Autónomos (Manus, n8n, Make).
+                            - Ingeniería de Prompts (Chain-of-Thought, Few-Shot) y RAG.
+                            - Automatización de Workflows que reduce el error humano en un 95%.
+                            - Enfoque en transformar procesos manuales en sistemas inteligentes escalables.
+                            
+                            Directriz: Usa un tono que proyecte autoridad técnica y visión de futuro. No menciones nombres de empresas anteriores. 
+                            
+                            Consulta del cliente: ${userText}`
+                            }]
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                console.log("Gemini API Response:", data);
+
+                if (data.error) {
+                    throw new Error(data.error.message || "Error desconocido de la API");
+                }
+
+                const aiResponse = data.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (!aiResponse) {
+                    if (data.promptFeedback?.blockReason) {
+                        throw new Error(`Consulta bloqueada por seguridad: ${data.promptFeedback.blockReason}`);
+                    }
+                    throw new Error("La IA no generó una respuesta válida. Verifica tu API Key o cuota.");
+                }
+
+                loadingDiv.classList.remove('typing');
+                loadingDiv.innerHTML = `<span class="text-accent-cyan">IA:</span> ${aiResponse}`;
+                box.scrollTop = box.scrollHeight;
+
+            } catch (error) {
+                console.error("Gemini Error:", error);
+                loadingDiv.classList.remove('typing');
+                loadingDiv.innerHTML = `<span class="text-red-500 font-bold">IA Error:</span> ${error.message}`;
+                box.scrollTop = box.scrollHeight;
+            } finally {
+                btnEl.disabled = false;
+                btnEl.innerHTML = "Enviar";
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            const sendBtn = document.getElementById('send-btn');
+            const devInput = document.getElementById('dev-input');
+
+            if (sendBtn) sendBtn.addEventListener('click', simulateAI);
+            if (devInput) devInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') simulateAI();
+            });
+
+            // Mouse follow effect
+            const cursor = document.getElementById('cursor-glow');
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+        });
+
+        // GSAP Animations
+        gsap.from("#inicio h1", { opacity: 0, y: 30, duration: 1, delay: 0.2 });
+        gsap.from("#inicio p", { opacity: 0, y: 20, duration: 1, delay: 0.4 });
+        gsap.from("#inicio .flex", { opacity: 0, y: 10, duration: 1, delay: 0.6 });
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Función para inicializar animaciones
+        function initAnimations() {
+            // Animación del Catálogo (existente)
+            gsap.from(".catalog-card", {
+                scrollTrigger: {
+                    trigger: "#catalogo",
+                    start: "top 90%",
+                    once: true,
+                },
+                opacity: 0,
+                y: 30,
+                stagger: 0.1,
+                duration: 0.8,
+                ease: "power2.out",
+                clearProps: "all"
+            });
+
+            // NUEVO: Animación de Servicios
+            gsap.from("#servicios .p-8", {
+                scrollTrigger: {
+                    trigger: "#servicios",
+                    start: "top 85%",
+                    once: true,
+                },
+                opacity: 0,
+                scale: 0.9,
+                y: 30,
+                stagger: 0.2,
+                duration: 1,
+                ease: "back.out(1.7)"
+            });
+
+            // NUEVO: Animación de Metodología (Proceso)
+            gsap.from("#proceso .p-6", {
+                scrollTrigger: {
+                    trigger: "#proceso",
+                    start: "top 85%",
+                    once: true,
+                },
+                opacity: 0,
+                x: -30,
+                stagger: 0.15,
+                duration: 0.8,
+                ease: "power2.out"
+            });
+        }
+
+        // Ejecutar al cargar y refrescar ScrollTrigger
+        window.addEventListener('load', () => {
+            initAnimations();
+            ScrollTrigger.refresh();
+        });
+
+        // Manejar navegación atrás/adelante (BF Cache)
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+                ScrollTrigger.refresh();
+            }
+        });
+    </script>
+</body>
+
+</html>

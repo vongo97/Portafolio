@@ -1,0 +1,13 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Personal data (optional but recommended to keep public repo clean)
+*.pdf
+
+# Environment variables
+.env
